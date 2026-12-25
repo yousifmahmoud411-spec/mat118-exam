@@ -113,8 +113,8 @@
     <h1>MAT118 — الامتحان المقالي</h1>
     <p>Research and Analysis Skills · أسئلة الإجابة المكتوبة (SAQ + Essay)</p>
     <div class="stats">
-      <div class="stat">20 سؤال</div>
-      <div class="stat">84 درجة</div>
+      <div class="stat"><span id="statQ">23</span> سؤال</div>
+      <div class="stat"><span id="statM">100</span> درجة</div>
       <div class="stat">اكتب إجابتك وتصحح نفسك</div>
     </div>
   </div>
@@ -159,6 +159,336 @@
 
 <script>
 var QS = [
+ {
+  "topic": 1,
+  "marks": 6,
+  "prompt": "List the six-step research process cycle.",
+  "points": [
+   {
+    "label": "Identifying a research problem",
+    "groups": [
+     [
+      "identif",
+      "problem",
+      "تحديد المشكلة"
+     ]
+    ]
+   },
+   {
+    "label": "Reviewing the literature",
+    "groups": [
+     [
+      "review",
+      "literature",
+      "مراجعة"
+     ]
+    ]
+   },
+   {
+    "label": "Specifying a purpose for research",
+    "groups": [
+     [
+      "purpose",
+      "specif",
+      "specify",
+      "state the purpose",
+      "set the purpose",
+      "الغرض"
+     ]
+    ]
+   },
+   {
+    "label": "Collecting data",
+    "groups": [
+     [
+      "collect",
+      "جمع"
+     ]
+    ]
+   },
+   {
+    "label": "Analyzing and interpreting the data",
+    "groups": [
+     [
+      "analy",
+      "interpret",
+      "تحليل",
+      "تفسير"
+     ]
+    ]
+   },
+   {
+    "label": "Reporting and evaluating research",
+    "groups": [
+     [
+      "report",
+      "evaluat",
+      "تقرير",
+      "تقييم"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Identifying a research problem."
+   ],
+   [
+    "2",
+    "Reviewing the literature."
+   ],
+   [
+    "3",
+    "Specifying a purpose for research."
+   ],
+   [
+    "4",
+    "Collecting data."
+   ],
+   [
+    "5",
+    "Analyzing and interpreting the data."
+   ],
+   [
+    "6",
+    "Reporting and evaluating research."
+   ]
+  ],
+  "id": 1,
+  "topicName": "خطوات البحث"
+ },
+ {
+  "topic": 1,
+  "marks": 4,
+  "prompt": "Enumerate 4 characteristics that define quantitative research.",
+  "points": [
+   {
+    "label": "Focuses on a large number of participants",
+    "groups": [
+     [
+      "large",
+      "many",
+      "big",
+      "wide",
+      "عدد كبير"
+     ],
+     [
+      "participant",
+      "sample",
+      "people",
+      "number"
+     ]
+    ]
+   },
+   {
+    "label": "Uses math and statistics to find trends",
+    "groups": [
+     [
+      "math",
+      "statistic",
+      "numeric",
+      "numbers",
+      "رياضيات",
+      "إحصاء"
+     ],
+     [
+      "trend",
+      "relationship",
+      "data",
+      "measur",
+      "اتجاه"
+     ]
+    ]
+   },
+   {
+    "label": "Tests specific theories or guesses (hypotheses)",
+    "groups": [
+     [
+      "test",
+      "theor",
+      "hypothes",
+      "فرض",
+      "نظرية"
+     ]
+    ]
+   },
+   {
+    "label": "Uses tools like surveys with set answers",
+    "groups": [
+     [
+      "survey",
+      "tool",
+      "instrument",
+      "questionnaire",
+      "closed",
+      "set answer",
+      "preset",
+      "pre-set",
+      "استبيان",
+      "أدوات"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Focuses on a large number of participants."
+   ],
+   [
+    "2",
+    "Uses math and statistics to find trends."
+   ],
+   [
+    "3",
+    "Tests specific theories or guesses (hypotheses)."
+   ],
+   [
+    "4",
+    "Uses tools like surveys with set answers."
+   ]
+  ],
+  "id": 2,
+  "topicName": "خطوات البحث"
+ },
+ {
+  "topic": 1,
+  "marks": 6,
+  "prompt": "Enumerate 6 primary differences between quantitative and qualitative research.",
+  "points": [
+   {
+    "label": "1-Research problem: trends and relationships (quantitative) vs a detailed understanding of a central phenomenon (qualitative)",
+    "groups": [
+     [
+      "research problem",
+      "problem"
+     ],
+     [
+      "trend",
+      "relationship",
+      "phenomenon",
+      "detailed understanding"
+     ]
+    ]
+   },
+   {
+    "label": "2-Role of literature: plays a major role (quantitative) vs a minor role (qualitative)",
+    "groups": [
+     [
+      "literature"
+     ],
+     [
+      "major"
+     ],
+     [
+      "minor"
+     ]
+    ]
+   },
+   {
+    "label": "3-Research questions & hypotheses: specific, narrow, measurable and test hypotheses (quantitative) vs general, open-ended questions that generate hypotheses (qualitative)",
+    "groups": [
+     [
+      "question",
+      "hypothes"
+     ],
+     [
+      "narrow",
+      "specific",
+      "measurable"
+     ],
+     [
+      "open",
+      "general",
+      "generate"
+     ]
+    ]
+   },
+   {
+    "label": "4-Data collection: numbers from a large number of people using specific tools (quantitative) vs words or images from a small number of people (qualitative)",
+    "groups": [
+     [
+      "data collection",
+      "collect"
+     ],
+     [
+      "number",
+      "large"
+     ],
+     [
+      "word",
+      "image",
+      "small"
+     ]
+    ]
+   },
+   {
+    "label": "5-Data analysis: math and statistics to find trends or compare groups (quantitative) vs text or image analysis for detailed descriptions and major themes (qualitative)",
+    "groups": [
+     [
+      "analy"
+     ],
+     [
+      "statistic",
+      "math",
+      "trend",
+      "compare"
+     ],
+     [
+      "text",
+      "image",
+      "theme",
+      "description"
+     ]
+    ]
+   },
+   {
+    "label": "6-Research report: a standard and fixed structure (quantitative) vs a flexible and changing structure (qualitative)",
+    "groups": [
+     [
+      "report"
+     ],
+     [
+      "standard",
+      "fixed"
+     ],
+     [
+      "flexible",
+      "changing"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Research problem - Quantitative: describe a research problem through trends and relationships. Qualitative: explore a problem through obtaining a detailed understanding of a central phenomenon."
+   ],
+   [
+    "2",
+    "Role of Literature - Quantitative: plays a major role. Qualitative: plays a minor role."
+   ],
+   [
+    "3",
+    "Research questions & hypotheses - Quantitative: uses specific, narrow, and measurable questions and test hypotheses. Qualitative: uses general and open-ended questions to explore the topic and generate hypothesis."
+   ],
+   [
+    "4",
+    "Data Collection - Quantitative: gathers numbers from a large number of people using specific tools. Qualitative: gathers words or images from a small number of people."
+   ],
+   [
+    "5",
+    "Data Analysis - Quantitative: uses math and statistics to find trends or compare groups. Qualitative: uses text or image analysis to find detailed descriptions and major themes."
+   ],
+   [
+    "6",
+    "Research Report - Quantitative: written using a standard and fixed structure. Qualitative: written using a flexible and changing structure."
+   ]
+  ],
+  "id": 3,
+  "topicName": "خطوات البحث"
+ },
  {
   "topic": 2,
   "marks": 5,
@@ -250,7 +580,7 @@ var QS = [
     "The audience (who will benefit)."
    ]
   ],
-  "id": 1,
+  "id": 4,
   "topicName": "تحديد مشكلة البحث"
  },
  {
@@ -329,7 +659,7 @@ var QS = [
     "specific enough to guide the study"
    ]
   ],
-  "id": 2,
+  "id": 5,
   "topicName": "تحديد مشكلة البحث"
  },
  {
@@ -433,7 +763,7 @@ var QS = [
     "Writing the review."
    ]
   ],
-  "id": 3,
+  "id": 6,
   "topicName": "مراجعة الأدبيات"
  },
  {
@@ -519,7 +849,7 @@ var QS = [
     "Participants"
    ]
   ],
-  "id": 4,
+  "id": 7,
   "topicName": "الغرض والأسئلة (كمي)"
  },
  {
@@ -571,8 +901,164 @@ var QS = [
     "Comparison Questions"
    ]
   ],
-  "id": 5,
+  "id": 8,
   "topicName": "الغرض والأسئلة (كمي)"
+ },
+ {
+  "topic": 0,
+  "marks": 6,
+  "prompt": "Below you will find a miniature model of a relationship between two variables. From this model, please formulate the required:",
+  "parts": [
+   "1. Purpose Statement",
+   "2. Relationship Research Question",
+   "3. Descriptive Research Question",
+   "4. Null Hypothesis",
+   "5. Directional Hypothesis",
+   "6. Non-directional Hypothesis"
+  ],
+  "context": [
+   "Participants: pharmacist and patients with chronic hypertension.",
+   "Male",
+   "Female",
+   "Site: Urban clinics"
+  ],
+  "points": [
+   {
+    "label": "Purpose Statement",
+    "groups": [
+     [
+      "purpose"
+     ],
+     [
+      "relationship",
+      "relate",
+      "examine",
+      "investigate",
+      "adherence",
+      "hypertension",
+      "urban"
+     ]
+    ]
+   },
+   {
+    "label": "Relationship Research Question",
+    "groups": [
+     [
+      "relationship",
+      "relate",
+      "correlat",
+      "how does",
+      "what is the relation"
+     ],
+     [
+      "adherence",
+      "hypertension",
+      "pharmacist",
+      "counsel",
+      "clinic"
+     ]
+    ]
+   },
+   {
+    "label": "Descriptive Research Question",
+    "groups": [
+     [
+      "descriptive",
+      "how frequent",
+      "how often",
+      "how many",
+      "what is the frequency"
+     ],
+     [
+      "pharmacist",
+      "counsel",
+      "adherence",
+      "hypertension",
+      "clinic",
+      "patient"
+     ]
+    ]
+   },
+   {
+    "label": "Null Hypothesis",
+    "groups": [
+     [
+      "null"
+     ],
+     [
+      "no significant",
+      "no difference",
+      "no relationship",
+      "there will be no",
+      "no effect"
+     ]
+    ]
+   },
+   {
+    "label": "Directional Hypothesis",
+    "groups": [
+     [
+      "direction"
+     ],
+     [
+      "higher",
+      "more",
+      "lower",
+      "greater",
+      "better",
+      "increase",
+      "improve"
+     ]
+    ]
+   },
+   {
+    "label": "Non-directional Hypothesis",
+    "groups": [
+     [
+      "non-directional",
+      "nondirectional",
+      "non directional",
+      "two-tailed",
+      "two tailed",
+      "nondirectional"
+     ],
+     [
+      "difference",
+      "relate",
+      "there will be",
+      "differ"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Purpose Statement — The purpose of this study is to examine the relationship between the frequency of pharmacist-patient interactions and medication adherence in patients with chronic hypertension at urban clinics."
+   ],
+   [
+    "2",
+    "Relationship Research Question — How does the frequency of pharmacist-patient counseling sessions relate to medication adherence rates in patients with diabetes?"
+   ],
+   [
+    "3",
+    "Descriptive Research Question — How frequently do community pharmacists counsel patients about drug interactions in a given month?"
+   ],
+   [
+    "4",
+    "Null Hypothesis — There will be no significant difference in medication adherence rates between patients who receive weekly pharmacist counseling and those who do not."
+   ],
+   [
+    "5",
+    "Directional Hypothesis — Patients who receive weekly counseling from a pharmacist will have higher medication adherence rates compared to those who do not."
+   ],
+   [
+    "6",
+    "Non-directional Hypothesis — There will be a difference in medication adherence rates between patients who receive weekly counseling and those who do not."
+   ]
+  ],
+  "id": 9,
+  "topicName": "Essay"
  },
  {
   "topic": 5,
@@ -664,7 +1150,7 @@ var QS = [
     "Process-oriented (“What happened over time?”)"
    ]
   ],
-  "id": 6,
+  "id": 10,
   "topicName": "الغرض والأسئلة (نوعي)"
  },
  {
@@ -753,7 +1239,7 @@ var QS = [
     "Administering data collection"
    ]
   ],
-  "id": 7,
+  "id": 11,
   "topicName": "جمع البيانات الكمية"
  },
  {
@@ -854,7 +1340,7 @@ var QS = [
     "Snowball sampling"
    ]
   ],
-  "id": 8,
+  "id": 12,
   "topicName": "جمع البيانات الكمية"
  },
  {
@@ -1012,7 +1498,7 @@ var QS = [
     "Information about investigator"
    ]
   ],
-  "id": 9,
+  "id": 13,
   "topicName": "جمع البيانات الكمية"
  },
  {
@@ -1097,7 +1583,7 @@ var QS = [
     "Interpreting the results: explaining the meaning of the findings and their implications."
    ]
   ],
-  "id": 10,
+  "id": 14,
   "topicName": "تحليل وتفسير البيانات"
  },
  {
@@ -1206,7 +1692,7 @@ var QS = [
     "Cleaning data: identifying errors and handling missing values."
    ]
   ],
-  "id": 11,
+  "id": 15,
   "topicName": "تحليل وتفسير البيانات"
  },
  {
@@ -1264,7 +1750,7 @@ var QS = [
     "Difference scores: representing change between two measurements (e.g., pretest and posttest)."
    ]
   ],
-  "id": 12,
+  "id": 16,
   "topicName": "تحليل وتفسير البيانات"
  },
  {
@@ -1322,7 +1808,7 @@ var QS = [
     "Inferential statistics: use sample data to make conclusions or generalizations about a population, such as testing differences or relationships between variables."
    ]
   ],
-  "id": 13,
+  "id": 17,
   "topicName": "تحليل وتفسير البيانات"
  },
  {
@@ -1383,7 +1869,7 @@ var QS = [
     "Results should include important statistical information, significance levels, and be clearly organized and easy to understand."
    ]
   ],
-  "id": 14,
+  "id": 18,
   "topicName": "تحليل وتفسير البيانات"
  },
  {
@@ -1459,7 +1945,7 @@ var QS = [
     "Suggesting future research: proposing further studies based on findings."
    ]
   ],
-  "id": 15,
+  "id": 19,
   "topicName": "تحليل وتفسير البيانات"
  },
  {
@@ -1513,7 +1999,7 @@ var QS = [
     "Dissertations / theses"
    ]
   ],
-  "id": 16,
+  "id": 20,
   "topicName": "التقارير والتقييم"
  },
  {
@@ -1566,7 +2052,7 @@ var QS = [
     "Practicing educators"
    ]
   ],
-  "id": 17,
+  "id": 21,
   "topicName": "التقارير والتقييم"
  },
  {
@@ -1617,7 +2103,7 @@ var QS = [
     "Results"
    ]
   ],
-  "id": 18,
+  "id": 22,
   "topicName": "التقارير والتقييم"
  },
  {
@@ -1671,164 +2157,8 @@ var QS = [
     "Objectivity and accuracy"
    ]
   ],
-  "id": 19,
+  "id": 23,
   "topicName": "التقارير والتقييم"
- },
- {
-  "topic": 0,
-  "marks": 6,
-  "prompt": "Below you will find a miniature model of a relationship between two variables. From this model, please formulate the required:",
-  "parts": [
-   "1. Purpose Statement",
-   "2. Relationship Research Question",
-   "3. Descriptive Research Question",
-   "4. Null Hypothesis",
-   "5. Directional Hypothesis",
-   "6. Non-directional Hypothesis"
-  ],
-  "context": [
-   "Participants: pharmacist and patients with chronic hypertension.",
-   "Male",
-   "Female",
-   "Site: Urban clinics"
-  ],
-  "points": [
-   {
-    "label": "Purpose Statement",
-    "groups": [
-     [
-      "purpose"
-     ],
-     [
-      "relationship",
-      "relate",
-      "examine",
-      "investigate",
-      "adherence",
-      "hypertension",
-      "urban"
-     ]
-    ]
-   },
-   {
-    "label": "Relationship Research Question",
-    "groups": [
-     [
-      "relationship",
-      "relate",
-      "correlat",
-      "how does",
-      "what is the relation"
-     ],
-     [
-      "adherence",
-      "hypertension",
-      "pharmacist",
-      "counsel",
-      "clinic"
-     ]
-    ]
-   },
-   {
-    "label": "Descriptive Research Question",
-    "groups": [
-     [
-      "descriptive",
-      "how frequent",
-      "how often",
-      "how many",
-      "what is the frequency"
-     ],
-     [
-      "pharmacist",
-      "counsel",
-      "adherence",
-      "hypertension",
-      "clinic",
-      "patient"
-     ]
-    ]
-   },
-   {
-    "label": "Null Hypothesis",
-    "groups": [
-     [
-      "null"
-     ],
-     [
-      "no significant",
-      "no difference",
-      "no relationship",
-      "there will be no",
-      "no effect"
-     ]
-    ]
-   },
-   {
-    "label": "Directional Hypothesis",
-    "groups": [
-     [
-      "direction"
-     ],
-     [
-      "higher",
-      "more",
-      "lower",
-      "greater",
-      "better",
-      "increase",
-      "improve"
-     ]
-    ]
-   },
-   {
-    "label": "Non-directional Hypothesis",
-    "groups": [
-     [
-      "non-directional",
-      "nondirectional",
-      "non directional",
-      "two-tailed",
-      "two tailed",
-      "nondirectional"
-     ],
-     [
-      "difference",
-      "relate",
-      "there will be",
-      "differ"
-     ]
-    ]
-   }
-  ],
-  "model": [
-   [
-    "1",
-    "Purpose Statement — The purpose of this study is to examine the relationship between the frequency of pharmacist-patient interactions and medication adherence in patients with chronic hypertension at urban clinics."
-   ],
-   [
-    "2",
-    "Relationship Research Question — How does the frequency of pharmacist-patient counseling sessions relate to medication adherence rates in patients with diabetes?"
-   ],
-   [
-    "3",
-    "Descriptive Research Question — How frequently do community pharmacists counsel patients about drug interactions in a given month?"
-   ],
-   [
-    "4",
-    "Null Hypothesis — There will be no significant difference in medication adherence rates between patients who receive weekly pharmacist counseling and those who do not."
-   ],
-   [
-    "5",
-    "Directional Hypothesis — Patients who receive weekly counseling from a pharmacist will have higher medication adherence rates compared to those who do not."
-   ],
-   [
-    "6",
-    "Non-directional Hypothesis — There will be a difference in medication adherence rates between patients who receive weekly counseling and those who do not."
-   ]
-  ],
-  "id": 20,
-  "topicName": "Essay"
  }
 ];
 var TOTAL = QS.reduce(function(s,q){return s+q.marks;},0);
@@ -1906,6 +2236,8 @@ QS.forEach(function(q){
     answers[q.id] = ta.value;
     try{ localStorage.setItem(STORE, JSON.stringify(answers)); }catch(e){}
     updateProgress();
+document.getElementById('statQ').textContent = QS.length;
+document.getElementById('statM').textContent = TOTAL;
   });
   card.appendChild(ta);
 
