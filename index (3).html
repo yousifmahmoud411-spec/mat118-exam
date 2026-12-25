@@ -1,0 +1,2020 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B4BFF">
+<title>MAT118 — الامتحان المقالي</title>
+<style>
+  :root{
+    --bg:#F4F6FF; --card:#fff; --ink:#151726; --muted:#6B7086; --line:#E6E9F5;
+    --brand:#5B4BFF; --brand2:#8E6BFF; --ok:#0E9F6E; --bad:#E02424; --warn:#B45309;
+    --t2:#FF5F6D; --t3:#17B26A; --t4:#A259FF; --t5:#00B8D9; --t6:#F59E0B; --t7:#3D8BFF; --t8:#F0479B; --t0:#A51E5F;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;
+    font-size:16px; line-height:1.6; padding-bottom:112px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 14px}
+  header{
+    background:linear-gradient(135deg,#5B4BFF 0%,#8E6BFF 55%,#FF6FB5 100%);
+    color:#fff; padding:26px 0 22px; border-radius:0 0 26px 26px; box-shadow:0 10px 30px rgba(91,75,255,.28);
+  }
+  header h1{margin:0 0 6px; font-size:23px; letter-spacing:.2px}
+  header p{margin:0; opacity:.95; font-size:14px}
+  .stats{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28); border-radius:14px; padding:8px 12px; font-size:13px; font-weight:600}
+  .card{
+    background:var(--card); border-radius:18px; padding:16px; margin:14px 0;
+    box-shadow:0 2px 10px rgba(21,23,38,.06); border:1px solid var(--line);
+  }
+  .intro h2{margin:0 0 8px; font-size:17px}
+  .intro ul{margin:8px 0 0; padding-inline-start:20px; color:#2A2D40; font-size:14.5px}
+  .intro li{margin:6px 0}
+  .note{background:#FFF7E6; border:1px solid #FFE0A3; color:#7A4A00; border-radius:14px; padding:10px 12px; font-size:13.5px; margin-top:12px}
+  .qhead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+  .num{
+    width:34px; height:34px; flex:0 0 34px; border-radius:11px; display:grid; place-items:center;
+    font-weight:800; font-size:15px; color:#fff; background:var(--brand);
+  }
+  .chip{font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:#EFF1FB; color:#4A4E66}
+  .marks{margin-inline-start:auto; font-size:12.5px; font-weight:800; color:#4A2E00; background:#FFE9B8; padding:4px 10px; border-radius:999px}
+  .prompt{font-size:15.5px; font-weight:600; direction:ltr; text-align:left; margin:0 0 10px; color:#14162A}
+  .parts{margin:0 0 10px; padding-inline-start:18px; direction:ltr; text-align:left; font-size:14.5px; color:#2A2D40}
+  .context{background:#F2F7FF; border:1px dashed #B9D2FF; border-radius:12px; padding:10px 12px; font-size:13.5px; color:#20365C; direction:ltr; text-align:left; margin-bottom:10px}
+  .context b{display:block; margin-bottom:4px}
+  textarea{
+    width:100%; min-height:104px; resize:vertical; padding:12px; border-radius:14px;
+    border:1.5px solid #D9DEF0; font-size:16px; line-height:1.55; direction:ltr; text-align:left;
+    font-family:inherit; background:#FCFDFF; color:var(--ink); outline:none;
+  }
+  textarea:focus{border-color:var(--brand); box-shadow:0 0 0 4px rgba(91,75,255,.12); background:#fff}
+  .qfoot{display:flex; align-items:center; gap:10px; margin-top:8px; font-size:12.5px; color:var(--muted)}
+  .score{margin-inline-start:auto; font-weight:800; font-size:14px; padding:4px 12px; border-radius:999px; display:none; direction:ltr; unicode-bidi:isolate}
+  .score.show{display:inline-block}
+  .s-ok{background:#E3FBEF; color:#06795B}
+  .s-mid{background:#FFF4D6; color:#8A5300}
+  .s-bad{background:#FFE7E7; color:#A51E1E}
+  .result{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px}
+  .result.show{display:block}
+  .result h4{margin:0 0 8px; font-size:13.5px; color:#4A4E66}
+  .pts{list-style:none; margin:0 0 12px; padding:0; font-size:13.5px}
+  .pts li{display:flex; gap:8px; align-items:flex-start; padding:3px 0}
+  .pts .tick{font-weight:900; width:18px; flex:0 0 18px}
+  .pts .hit{color:#06795B}
+  .pts .miss{color:#B42318}
+  .pts .miss span.lbl{color:#6B7086; text-decoration:line-through; text-decoration-thickness:1px}
+  .model{background:#F7F8FE; border:1px solid #E4E7F7; border-radius:14px; padding:12px}
+  .model b{display:block; font-size:12.5px; color:#4A4E66; margin-bottom:6px}
+  .model ol{margin:0; padding-inline-start:20px; direction:ltr; text-align:left; font-size:14px; color:#1D2035}
+  .model li{margin:4px 0}
+  .bar{
+    position:fixed; inset-inline:0; bottom:0; background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
+    border-top:1px solid var(--line); padding:12px 14px calc(12px + env(safe-area-inset-bottom)); z-index:20;
+  }
+  .bar-in{max-width:720px; margin:0 auto; display:flex; align-items:center; gap:12px}
+  .progress{flex:1; min-width:0}
+  .progress .txt{font-size:12.5px; color:var(--muted); margin-bottom:5px; display:flex; justify-content:space-between}
+  .track{height:8px; background:#E9ECF8; border-radius:999px; overflow:hidden}
+  .fill{height:100%; width:0%; background:linear-gradient(90deg,#5B4BFF,#FF6FB5); border-radius:999px; transition:width .25s}
+  button{font-family:inherit; font-size:15px; font-weight:800; border:0; border-radius:14px; padding:13px 18px; cursor:pointer}
+  .btn-main{background:var(--brand); color:#fff; box-shadow:0 6px 16px rgba(91,75,255,.32); white-space:nowrap}
+  .btn-main:active{transform:translateY(1px)}
+  .btn-ghost{background:#EFF1FB; color:#3A3E55}
+  .final{display:none}
+  .final.show{display:block}
+  .final .big{font-size:34px; font-weight:900; letter-spacing:-.5px; margin:2px 0; direction:ltr; unicode-bidi:isolate; text-align:right}
+  .final .pct{font-size:15px; font-weight:700; color:var(--muted)}
+  .final .msg{margin-top:10px; font-size:15px; font-weight:700}
+  .rowbtns{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .review{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+  .rchip{font-size:12.5px; font-weight:800; padding:5px 9px; border-radius:10px; text-decoration:none; border:1px solid transparent; direction:ltr; unicode-bidi:isolate}
+  .r-ok{background:#E3FBEF; color:#06795B; border-color:#BFEBD8}
+  .r-mid{background:#FFF4D6; color:#8A5300; border-color:#FFE3AE}
+  .r-bad{background:#FFE7E7; color:#A51E1E; border-color:#FBD5D5}
+  .hidden{display:none !important}
+  .topic2{background:#FFE9EB; color:#B4232F}
+  .topic3{background:#E3FBEF; color:#06795B}
+  .topic4{background:#F3E8FF; color:#7A28C9}
+  .topic5{background:#E0F7FC; color:#0A7C93}
+  .topic6{background:#FFF3D6; color:#8A5300}
+  .topic7{background:#E7F0FF; color:#1B4FBF}
+  .topic8{background:#FFE7F1; color:#A51E5F}
+  .topic0{background:#FFE7F1; color:#A51E5F}
+  @media (max-width:380px){ .num{width:30px;height:30px;flex:0 0 30px;font-size:14px} header h1{font-size:20px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>MAT118 — الامتحان المقالي</h1>
+    <p>Research and Analysis Skills · أسئلة الإجابة المكتوبة (SAQ + Essay)</p>
+    <div class="stats">
+      <div class="stat">20 سؤال</div>
+      <div class="stat">84 درجة</div>
+      <div class="stat">اكتب إجابتك وتصحح نفسك</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card intro" id="intro">
+    <h2>إزاي الامتحان شغال</h2>
+    <ul>
+      <li>اكتب إجابتك في كل سؤال كأنك في الامتحان، بالإنجليزي (نفس لغة الأسئلة).</li>
+      <li>لما تخلص دوس <b>صحّح الامتحان</b>، وهتاخد درجة في كل سؤال + الإجابة النموذجية + المجموع في الآخر.</li>
+      <li>إجاباتك بتتحفظ على الموبايل تلقائي، فلو قفلت الصفحة ورجعت هتلاقيها.</li>
+      <li>الأسئلة والإجابات النموذجية منقولة زي ما هي من بنك أسئلة المادة.</li>
+    </ul>
+    <div class="note">التصحيح آلي بالكلمات المفتاحية (المصطلحات اللي لازم تكون في إجابتك)، فممكن يقلّل درجة لو كتبت الفكرة بصيغة تانية خالص. اقرأ الإجابة النموذجية بعد التصحيح وقارن.</div>
+  </section>
+
+  <div id="qs"></div>
+
+  <section class="card final" id="final">
+    <h2 style="margin:0 0 4px; font-size:17px">النتيجة النهائية</h2>
+    <div class="big" id="finalScore">0 / 84</div>
+    <div class="pct" id="finalPct"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div class="review" id="review"></div>
+    <div class="rowbtns">
+      <button class="btn-ghost" id="again">امتحن تاني (يمسح الإجابات)</button>
+      <button class="btn-ghost" id="top">فوق</button>
+    </div>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="progress">
+      <div class="txt"><span id="answeredTxt">جاوبت 0 من 20</span><span id="marksTxt"></span></div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button class="btn-main" id="grade">صحّح الامتحان</button>
+  </div>
+</div>
+
+<script>
+var QS = [
+ {
+  "topic": 2,
+  "marks": 5,
+  "prompt": "Enumerate the 5 components of a standard \"Statement of the Problem\" section.",
+  "points": [
+   {
+    "label": "The research topic",
+    "groups": [
+     [
+      "topic",
+      "topics",
+      "الموضوع"
+     ]
+    ]
+   },
+   {
+    "label": "The research problem (concern or issue)",
+    "groups": [
+     [
+      "problem",
+      "issue",
+      "concern",
+      "المشكلة",
+      "القضية"
+     ]
+    ]
+   },
+   {
+    "label": "Justification (why it is important)",
+    "groups": [
+     [
+      "justif",
+      "important",
+      "significan",
+      "why it is",
+      "المبرر",
+      "الأهمية",
+      "اهمية"
+     ]
+    ]
+   },
+   {
+    "label": "Deficiencies in the evidence (what is missing)",
+    "groups": [
+     [
+      "deficien",
+      "gap",
+      "missing",
+      "lack",
+      "shortage",
+      "القصور",
+      "النقص",
+      "الفجوة"
+     ]
+    ]
+   },
+   {
+    "label": "The audience (who will benefit)",
+    "groups": [
+     [
+      "audience",
+      "benefit",
+      "who will",
+      "الجمهور",
+      "المستفيد"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "The research topic."
+   ],
+   [
+    "2",
+    "The research problem (concern or issue)."
+   ],
+   [
+    "3",
+    "Justification (why it is important)."
+   ],
+   [
+    "4",
+    "Deficiencies in the evidence (what is missing)."
+   ],
+   [
+    "5",
+    "The audience (who will benefit)."
+   ]
+  ],
+  "id": 1,
+  "topicName": "تحديد مشكلة البحث"
+ },
+ {
+  "topic": 2,
+  "marks": 4,
+  "prompt": "Enumerate 4 Criteria for Selecting Research Problem",
+  "points": [
+   {
+    "label": "Relevant to the field of study",
+    "groups": [
+     [
+      "relevan",
+      "field",
+      "ملائم",
+      "المجال"
+     ]
+    ]
+   },
+   {
+    "label": "Researchable within the available resources and time",
+    "groups": [
+     [
+      "researchable",
+      "resources",
+      "time",
+      "feasible",
+      "قابل للبحث",
+      "الموارد",
+      "الوقت"
+     ]
+    ]
+   },
+   {
+    "label": "Contribute to existing knowledge",
+    "groups": [
+     [
+      "contribut",
+      "knowledge",
+      "يضيف",
+      "المعرفة"
+     ]
+    ]
+   },
+   {
+    "label": "Specific enough to guide the study",
+    "groups": [
+     [
+      "specific",
+      "guide",
+      "narrow",
+      "محدد",
+      "توجيه"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "Intro",
+    "Model Answer: The research problem should be:"
+   ],
+   [
+    "1",
+    "relevant to the field of study"
+   ],
+   [
+    "2",
+    "researchable within the available resources and time"
+   ],
+   [
+    "3",
+    "contribute to existing knowledge."
+   ],
+   [
+    "4",
+    "specific enough to guide the study"
+   ]
+  ],
+  "id": 2,
+  "topicName": "تحديد مشكلة البحث"
+ },
+ {
+  "topic": 3,
+  "marks": 6,
+  "prompt": "Enumerate the six steps involved in conducting a literature review.",
+  "points": [
+   {
+    "label": "Identifying key terms",
+    "groups": [
+     [
+      "identif",
+      "key term",
+      "key word",
+      "keyword",
+      "الكلمات المفتاحية",
+      "المصطلحات"
+     ]
+    ]
+   },
+   {
+    "label": "Locating the literature",
+    "groups": [
+     [
+      "locat",
+      "find",
+      "search",
+      "literature",
+      "تحديد",
+      "البحث عن"
+     ]
+    ]
+   },
+   {
+    "label": "Evaluating and selecting the literature",
+    "groups": [
+     [
+      "evaluat",
+      "select",
+      "تقييم",
+      "اختيار"
+     ]
+    ]
+   },
+   {
+    "label": "Abstracting (taking notes) the literature",
+    "groups": [
+     [
+      "abstract",
+      "note",
+      "تلخيص",
+      "ملاحظات"
+     ]
+    ]
+   },
+   {
+    "label": "Synthesizing (organizing) the literature",
+    "groups": [
+     [
+      "synthes",
+      "organiz",
+      "organis",
+      "تنظيم",
+      "تركيب"
+     ]
+    ]
+   },
+   {
+    "label": "Writing the review",
+    "groups": [
+     [
+      "writ",
+      "كتابة"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Identifying key terms."
+   ],
+   [
+    "2",
+    "Locating the literature."
+   ],
+   [
+    "3",
+    "Evaluating and selecting the literature."
+   ],
+   [
+    "4",
+    "Abstracting (taking notes) the literature."
+   ],
+   [
+    "5",
+    "Synthesizing (organizing) the literature."
+   ],
+   [
+    "6",
+    "Writing the review."
+   ]
+  ],
+  "id": 3,
+  "topicName": "مراجعة الأدبيات"
+ },
+ {
+  "topic": 4,
+  "marks": 5,
+  "prompt": "List the 5 components of script used for writing quantitative purpose statements",
+  "points": [
+   {
+    "label": "Independent variable (1st position in sentence)",
+    "groups": [
+     [
+      "independent",
+      "المتغير المستقل",
+      "المستقل"
+     ]
+    ]
+   },
+   {
+    "label": "Dependent variable (2nd position in sentence)",
+    "groups": [
+     [
+      "dependent",
+      "المتغير التابع",
+      "التابع"
+     ]
+    ]
+   },
+   {
+    "label": "Control and/or mediating variable (3rd position in sentence)",
+    "groups": [
+     [
+      "control",
+      "mediat",
+      "الضابط",
+      "الوسيط"
+     ]
+    ]
+   },
+   {
+    "label": "Research site",
+    "groups": [
+     [
+      "site",
+      "place",
+      "location",
+      "مكان",
+      "الموقع"
+     ]
+    ]
+   },
+   {
+    "label": "Participants",
+    "groups": [
+     [
+      "participant",
+      "sample",
+      "subject",
+      "المشاركين",
+      "العينة"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Independent variable (1st position in sentence)"
+   ],
+   [
+    "2",
+    "Dependent variable (2nd position in sentence)"
+   ],
+   [
+    "3",
+    "Control and/or mediating variable (3rd position in sentence)"
+   ],
+   [
+    "4",
+    "Research site"
+   ],
+   [
+    "5",
+    "Participants"
+   ]
+  ],
+  "id": 4,
+  "topicName": "الغرض والأسئلة (كمي)"
+ },
+ {
+  "topic": 4,
+  "marks": 3,
+  "prompt": "Enumerate 3 types of quantitative research questions",
+  "points": [
+   {
+    "label": "Descriptive Questions",
+    "groups": [
+     [
+      "descriptive",
+      "وصفية"
+     ]
+    ]
+   },
+   {
+    "label": "Relationship Questions",
+    "groups": [
+     [
+      "relationship",
+      "relational",
+      "correlat",
+      "علاقية"
+     ]
+    ]
+   },
+   {
+    "label": "Comparison Questions",
+    "groups": [
+     [
+      "compar",
+      "مقارنة"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Descriptive Questions"
+   ],
+   [
+    "2",
+    "Relationship Questions"
+   ],
+   [
+    "3",
+    "Comparison Questions"
+   ]
+  ],
+  "id": 5,
+  "topicName": "الغرض والأسئلة (كمي)"
+ },
+ {
+  "topic": 5,
+  "marks": 3,
+  "prompt": "Enumerate 3 Differences between Quantitative and Qualitative Research Questions",
+  "points": [
+   {
+    "label": "Quantitative questions are more closed: probable cause/effect, use of theories, assessing differences and magnitude",
+    "groups": [
+     [
+      "quantit",
+      "الكمي"
+     ],
+     [
+      "closed",
+      "cause",
+      "effect",
+      "theor",
+      "magnitude",
+      "how much",
+      "how many",
+      "difference",
+      "مغلق"
+     ]
+    ]
+   },
+   {
+    "label": "Qualitative questions are more open-ended: descriptive (\"What happened?\")",
+    "groups": [
+     [
+      "qualit",
+      "النوعي"
+     ],
+     [
+      "open",
+      "descriptive",
+      "what happened",
+      "مفتوح",
+      "وصفي"
+     ]
+    ]
+   },
+   {
+    "label": "Qualitative questions are interpretive and process-oriented (\"What was the meaning to people?\", \"What happened over time?\")",
+    "groups": [
+     [
+      "interpret",
+      "process",
+      "meaning",
+      "over time",
+      "تفسير",
+      "عملية",
+      "المعنى"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "A",
+    "Quantitative—more closed"
+   ],
+   [
+    "•",
+    "Probable cause/effect (“Why did it happen?”)"
+   ],
+   [
+    "•",
+    "Use of theories (“Why did it happen in view of an explanation or theory?”)"
+   ],
+   [
+    "•",
+    "Assess differences and magnitude (“How much happened?”) (“How many times did it happen?”) (“What were the differences among groups in what happened?”)"
+   ],
+   [
+    "B",
+    "Qualitative—more open-ended"
+   ],
+   [
+    "•",
+    "Descriptive (“What happened?”)"
+   ],
+   [
+    "•",
+    "Interpretive (“What was the meaning to people of what happened?”)"
+   ],
+   [
+    "•",
+    "Process-oriented (“What happened over time?”)"
+   ]
+  ],
+  "id": 6,
+  "topicName": "الغرض والأسئلة (نوعي)"
+ },
+ {
+  "topic": 6,
+  "marks": 5,
+  "prompt": "Enumerate the steps of quantitative data collection to their descriptions.",
+  "points": [
+   {
+    "label": "Determining participants",
+    "groups": [
+     [
+      "determin",
+      "participant",
+      "تحديد المشاركين"
+     ]
+    ]
+   },
+   {
+    "label": "Obtaining permissions",
+    "groups": [
+     [
+      "permission",
+      "consent",
+      "approval",
+      "أذون",
+      "موافقة"
+     ]
+    ]
+   },
+   {
+    "label": "Considering what types of information to collect",
+    "groups": [
+     [
+      "type",
+      "information",
+      "نوع",
+      "معلومات"
+     ]
+    ]
+   },
+   {
+    "label": "Locating and Selecting instruments",
+    "groups": [
+     [
+      "instrument",
+      "tool",
+      "questionnaire",
+      "locat",
+      "select",
+      "أدوات"
+     ]
+    ]
+   },
+   {
+    "label": "Administering data collection",
+    "groups": [
+     [
+      "administer",
+      "collect",
+      "conduct",
+      "تطبيق",
+      "جمع"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Determining participants"
+   ],
+   [
+    "2",
+    "Obtaining permissions"
+   ],
+   [
+    "3",
+    "Considering what types of information to collect"
+   ],
+   [
+    "4",
+    "Locating and Selecting instruments"
+   ],
+   [
+    "5",
+    "Administering data collection"
+   ]
+  ],
+  "id": 7,
+  "topicName": "جمع البيانات الكمية"
+ },
+ {
+  "topic": 6,
+  "marks": 6,
+  "prompt": "Enumerate the quantitative sampling strategies",
+  "points": [
+   {
+    "label": "Probability: Simple random",
+    "groups": [
+     [
+      "random",
+      "عشوائي"
+     ]
+    ]
+   },
+   {
+    "label": "Probability: Systematic",
+    "groups": [
+     [
+      "systematic",
+      "منتظم"
+     ]
+    ]
+   },
+   {
+    "label": "Probability: Stratified sampling",
+    "groups": [
+     [
+      "stratified",
+      "طبق"
+     ]
+    ]
+   },
+   {
+    "label": "Probability: Multistage cluster sampling",
+    "groups": [
+     [
+      "cluster",
+      "multistage",
+      "multi-stage",
+      "عنقود"
+     ]
+    ]
+   },
+   {
+    "label": "Non-probability: Convenience sampling",
+    "groups": [
+     [
+      "convenien",
+      "متاح",
+      "ميسر"
+     ]
+    ]
+   },
+   {
+    "label": "Non-probability: Snowball sampling",
+    "groups": [
+     [
+      "snowball",
+      "snow ball",
+      "كرة الثلج"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "A",
+    "Probability Sampling"
+   ],
+   [
+    "1",
+    "Simple random"
+   ],
+   [
+    "2",
+    "Systematic"
+   ],
+   [
+    "3",
+    "Stratified sampling"
+   ],
+   [
+    "4",
+    "Multistage cluster sampling"
+   ],
+   [
+    "B",
+    "Non-Probability Sampling"
+   ],
+   [
+    "1",
+    "Convenience sampling"
+   ],
+   [
+    "2",
+    "Snowball sampling"
+   ]
+  ],
+  "id": 8,
+  "topicName": "جمع البيانات الكمية"
+ },
+ {
+  "topic": 6,
+  "marks": 10,
+  "prompt": "Enumerate 10 items of informed Consent Form",
+  "points": [
+   {
+    "label": "Title",
+    "groups": [
+     [
+      "title",
+      "عنوان"
+     ]
+    ]
+   },
+   {
+    "label": "Voluntary participation statement",
+    "groups": [
+     [
+      "voluntar",
+      "تطوع"
+     ]
+    ]
+   },
+   {
+    "label": "Right to withdraw",
+    "groups": [
+     [
+      "withdraw",
+      "withdrawing",
+      "الانسحاب",
+      "الانسحاب"
+     ]
+    ]
+   },
+   {
+    "label": "Purpose",
+    "groups": [
+     [
+      "purpose",
+      "aim",
+      "الغرض",
+      "الهدف"
+     ]
+    ]
+   },
+   {
+    "label": "Procedures",
+    "groups": [
+     [
+      "procedure",
+      "steps",
+      "إجراء",
+      "خطوات"
+     ]
+    ]
+   },
+   {
+    "label": "Right to: ask questions, obtain results, anonymity",
+    "groups": [
+     [
+      "anonym",
+      "confidential",
+      "question",
+      "result",
+      "سري",
+      "الخصوصية",
+      "النتائج"
+     ]
+    ]
+   },
+   {
+    "label": "No known risks (or state risks if known)",
+    "groups": [
+     [
+      "risk",
+      "harm",
+      "مخاطر"
+     ]
+    ]
+   },
+   {
+    "label": "Benefits",
+    "groups": [
+     [
+      "benefit",
+      "فوائد",
+      "مزايا"
+     ]
+    ]
+   },
+   {
+    "label": "Signature line for participant",
+    "groups": [
+     [
+      "signature",
+      "sign",
+      "توقيع"
+     ]
+    ]
+   },
+   {
+    "label": "Information about investigator",
+    "groups": [
+     [
+      "investigator",
+      "researcher",
+      "contact",
+      "باحث",
+      "المحقق"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Title"
+   ],
+   [
+    "2",
+    "Voluntary participation statement"
+   ],
+   [
+    "3",
+    "Right to withdraw"
+   ],
+   [
+    "4",
+    "Purpose"
+   ],
+   [
+    "5",
+    "Procedures"
+   ],
+   [
+    "6",
+    "Right to: ask questions, obtain results, anonymity"
+   ],
+   [
+    "7",
+    "No known risks (or state risks if known)"
+   ],
+   [
+    "8",
+    "Benefits"
+   ],
+   [
+    "9",
+    "Signature line for participant"
+   ],
+   [
+    "10",
+    "Information about investigator"
+   ]
+  ],
+  "id": 9,
+  "topicName": "جمع البيانات الكمية"
+ },
+ {
+  "topic": 7,
+  "marks": 4,
+  "prompt": "Explain the main 4 steps involved in analyzing and interpreting quantitative data.",
+  "points": [
+   {
+    "label": "Preparing the data for analysis: organizing, coding, and cleaning the data",
+    "groups": [
+     [
+      "prepar",
+      "organiz",
+      "organis",
+      "coding",
+      "clean",
+      "تجهيز",
+      "تنظيم",
+      "ترميز",
+      "تنظيف"
+     ]
+    ]
+   },
+   {
+    "label": "Conducting the data analysis: using statistical methods to examine the data",
+    "groups": [
+     [
+      "analy",
+      "statistic",
+      "تحليل",
+      "إحصاء"
+     ]
+    ]
+   },
+   {
+    "label": "Reporting the results: presenting findings using tables and figures",
+    "groups": [
+     [
+      "report",
+      "table",
+      "figure",
+      "present",
+      "عرض",
+      "جداول",
+      "نتائج"
+     ]
+    ]
+   },
+   {
+    "label": "Interpreting the results: explaining the meaning of the findings and their implications",
+    "groups": [
+     [
+      "interpret",
+      "meaning",
+      "implic",
+      "تفسير",
+      "معنى",
+      "دلالات"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "Intro",
+    "Answer: The main steps include:"
+   ],
+   [
+    "•",
+    "Preparing the data for analysis: organizing, coding, and cleaning the data."
+   ],
+   [
+    "•",
+    "Conducting the data analysis: using statistical methods to examine the data."
+   ],
+   [
+    "•",
+    "Reporting the results: presenting findings using tables and figures."
+   ],
+   [
+    "•",
+    "Interpreting the results: explaining the meaning of the findings and their implications."
+   ]
+  ],
+  "id": 10,
+  "topicName": "تحليل وتفسير البيانات"
+ },
+ {
+  "topic": 7,
+  "marks": 3,
+  "cap": 3,
+  "prompt": "Enumerate 3 process of preparing data for analysis in quantitative research.",
+  "points": [
+   {
+    "label": "Scoring the data: assigning numerical values to responses",
+    "groups": [
+     [
+      "scor",
+      "درجات",
+      "تصحيح"
+     ]
+    ]
+   },
+   {
+    "label": "Creating a codebook: listing variables and their codes",
+    "groups": [
+     [
+      "codebook",
+      "code book",
+      "coding",
+      "دليل الترميز",
+      "كتاب الترميز"
+     ]
+    ]
+   },
+   {
+    "label": "Determining types of scores: single-item, summed, and difference scores",
+    "groups": [
+     [
+      "type of score",
+      "types of scores",
+      "single-item",
+      "summed",
+      "difference score",
+      "أنواع الدرجات"
+     ]
+    ]
+   },
+   {
+    "label": "Selecting a statistical program: based on ease of use and required features",
+    "groups": [
+     [
+      "program",
+      "software",
+      "spss",
+      "excel",
+      "برنامج"
+     ]
+    ]
+   },
+   {
+    "label": "Inputting data: entering data into a computer file",
+    "groups": [
+     [
+      "input",
+      "enter",
+      "إدخال"
+     ]
+    ]
+   },
+   {
+    "label": "Cleaning data: identifying errors and handling missing values",
+    "groups": [
+     [
+      "clean",
+      "missing",
+      "error",
+      "تنظيف",
+      "مفقود"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "Intro",
+    "Answer: Preparing data involves several steps:"
+   ],
+   [
+    "•",
+    "Scoring the data: assigning numerical values to responses."
+   ],
+   [
+    "•",
+    "Creating a codebook: listing variables and their codes."
+   ],
+   [
+    "•",
+    "Determining types of scores: such as single-item, summed, and difference scores."
+   ],
+   [
+    "•",
+    "Selecting a statistical program: based on ease of use and required features."
+   ],
+   [
+    "•",
+    "Inputting data: entering data into a computer file."
+   ],
+   [
+    "•",
+    "Cleaning data: identifying errors and handling missing values."
+   ]
+  ],
+  "id": 11,
+  "topicName": "تحليل وتفسير البيانات"
+ },
+ {
+  "topic": 7,
+  "marks": 3,
+  "prompt": "Describe 3 types of scores used in quantitative data analysis.",
+  "points": [
+   {
+    "label": "Single-item scores: one score for each question per participant",
+    "groups": [
+     [
+      "single",
+      "item score",
+      "مفرد"
+     ]
+    ]
+   },
+   {
+    "label": "Summed scores: adding responses from multiple items measuring the same variable",
+    "groups": [
+     [
+      "sum",
+      "add",
+      "total",
+      "مجموع",
+      "جمع"
+     ]
+    ]
+   },
+   {
+    "label": "Difference scores: representing change between two measurements (e.g., pretest and posttest)",
+    "groups": [
+     [
+      "difference",
+      "change",
+      "pretest",
+      "posttest",
+      "فرق",
+      "تغير"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "•",
+    "Single-item scores: one score for each question per participant."
+   ],
+   [
+    "•",
+    "Summed scores: adding responses from multiple items measuring the same variable."
+   ],
+   [
+    "•",
+    "Difference scores: representing change between two measurements (e.g., pretest and posttest)."
+   ]
+  ],
+  "id": 12,
+  "topicName": "تحليل وتفسير البيانات"
+ },
+ {
+  "topic": 7,
+  "marks": 2,
+  "prompt": "Explain the difference between descriptive and inferential statistics.",
+  "points": [
+   {
+    "label": "Descriptive statistics: summarize and describe data using measures such as mean, median, mode, range, and standard deviation",
+    "groups": [
+     [
+      "descriptive",
+      "وصفي"
+     ],
+     [
+      "summar",
+      "describ",
+      "mean",
+      "median",
+      "mode",
+      "range",
+      "standard deviation",
+      "متوسط",
+      "وسيط"
+     ]
+    ]
+   },
+   {
+    "label": "Inferential statistics: use sample data to make conclusions or generalizations about a population, such as testing differences or relationships",
+    "groups": [
+     [
+      "inferential",
+      "استدلال"
+     ],
+     [
+      "sample",
+      "population",
+      "generaliz",
+      "conclusion",
+      "test",
+      "relationship",
+      "عينة",
+      "مجتمع"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "•",
+    "Descriptive statistics: summarize and describe data using measures such as mean, median, mode, range, and standard deviation."
+   ],
+   [
+    "•",
+    "Inferential statistics: use sample data to make conclusions or generalizations about a population, such as testing differences or relationships between variables."
+   ]
+  ],
+  "id": 13,
+  "topicName": "تحليل وتفسير البيانات"
+ },
+ {
+  "topic": 7,
+  "marks": 3,
+  "prompt": "Discuss how research results are reported in quantitative studies.",
+  "points": [
+   {
+    "label": "Tables: to summarize statistical information clearly with titles and headings",
+    "groups": [
+     [
+      "table",
+      "جدول"
+     ]
+    ]
+   },
+   {
+    "label": "Figures: such as charts and graphs to show relationships between variables",
+    "groups": [
+     [
+      "figure",
+      "chart",
+      "graph",
+      "شكل",
+      "رسم"
+     ]
+    ]
+   },
+   {
+    "label": "Results include important statistical information, significance levels, and are clearly organized and easy to understand",
+    "groups": [
+     [
+      "significan",
+      "statistic",
+      "organiz",
+      "organis",
+      "دلالة",
+      "إحصاء"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "Intro",
+    "Answer: Results are reported using:"
+   ],
+   [
+    "•",
+    "Tables: to summarize statistical information clearly with titles and headings."
+   ],
+   [
+    "•",
+    "Figures: such as charts and graphs to show relationships between variables."
+   ],
+   [
+    "•",
+    "Results should include important statistical information, significance levels, and be clearly organized and easy to understand."
+   ]
+  ],
+  "id": 14,
+  "topicName": "تحليل وتفسير البيانات"
+ },
+ {
+  "topic": 7,
+  "marks": 4,
+  "prompt": "Explain how researchers interpret quantitative data results.",
+  "points": [
+   {
+    "label": "Summarizing major results: reviewing conclusions related to research questions",
+    "groups": [
+     [
+      "summar",
+      "ملخص",
+      "تلخيص"
+     ]
+    ]
+   },
+   {
+    "label": "Explaining why results occurred: linking findings to theory and previous research",
+    "groups": [
+     [
+      "why",
+      "theor",
+      "previous",
+      "explain",
+      "تفسير",
+      "نظرية",
+      "سابقة"
+     ]
+    ]
+   },
+   {
+    "label": "Identifying limitations: such as small sample size or measurement errors",
+    "groups": [
+     [
+      "limitation",
+      "قيود",
+      "محدود"
+     ]
+    ]
+   },
+   {
+    "label": "Suggesting future research: proposing further studies based on findings",
+    "groups": [
+     [
+      "future",
+      "further",
+      "مستقبل",
+      "باحثين"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "Intro",
+    "Answer: Interpretation includes:"
+   ],
+   [
+    "•",
+    "Summarizing major results: reviewing conclusions related to research questions."
+   ],
+   [
+    "•",
+    "Explaining why results occurred: linking findings to theory and previous research."
+   ],
+   [
+    "•",
+    "Identifying limitations: such as small sample size or measurement errors."
+   ],
+   [
+    "•",
+    "Suggesting future research: proposing further studies based on findings."
+   ]
+  ],
+  "id": 15,
+  "topicName": "تحليل وتفسير البيانات"
+ },
+ {
+  "topic": 8,
+  "marks": 3,
+  "prompt": "List 3 types of research reports",
+  "points": [
+   {
+    "label": "Journal articles",
+    "groups": [
+     [
+      "journal",
+      "دوريات",
+      "مجلة"
+     ]
+    ]
+   },
+   {
+    "label": "Conference papers",
+    "groups": [
+     [
+      "conference",
+      "مؤتمر"
+     ]
+    ]
+   },
+   {
+    "label": "Dissertations / theses",
+    "groups": [
+     [
+      "dissertation",
+      "thesis",
+      "theses",
+      "رسالة",
+      "أطروحة"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "•",
+    "Journal articles"
+   ],
+   [
+    "•",
+    "Conference papers"
+   ],
+   [
+    "•",
+    "Dissertations / theses"
+   ]
+  ],
+  "id": 16,
+  "topicName": "التقارير والتقييم"
+ },
+ {
+  "topic": 8,
+  "marks": 3,
+  "prompt": "Name 3 audiences for research reports",
+  "points": [
+   {
+    "label": "Journal reviewers",
+    "groups": [
+     [
+      "reviewer",
+      "محكم",
+      "مراجع"
+     ]
+    ]
+   },
+   {
+    "label": "Policy makers",
+    "groups": [
+     [
+      "policy",
+      "سياس"
+     ]
+    ]
+   },
+   {
+    "label": "Practicing educators",
+    "groups": [
+     [
+      "educator",
+      "teacher",
+      "practition",
+      "معلم"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "•",
+    "Journal reviewers"
+   ],
+   [
+    "•",
+    "Policy makers"
+   ],
+   [
+    "•",
+    "Practicing educators"
+   ]
+  ],
+  "id": 17,
+  "topicName": "التقارير والتقييم"
+ },
+ {
+  "topic": 8,
+  "marks": 3,
+  "prompt": "Enumerate 3 components of a quantitative research report structure",
+  "points": [
+   {
+    "label": "Introduction",
+    "groups": [
+     [
+      "introduction",
+      "مقدمة"
+     ]
+    ]
+   },
+   {
+    "label": "Methods",
+    "groups": [
+     [
+      "method",
+      "طريقة",
+      "منهج"
+     ]
+    ]
+   },
+   {
+    "label": "Results",
+    "groups": [
+     [
+      "result",
+      "نتائج"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "•",
+    "Introduction"
+   ],
+   [
+    "•",
+    "Methods"
+   ],
+   [
+    "•",
+    "Results"
+   ]
+  ],
+  "id": 18,
+  "topicName": "التقارير والتقييم"
+ },
+ {
+  "topic": 8,
+  "marks": 3,
+  "prompt": "List 3 characteristics of ethical writing in research reports (3 marks, 1 mark each)",
+  "points": [
+   {
+    "label": "Honesty in reporting results",
+    "groups": [
+     [
+      "honest",
+      "صدق",
+      "أمانة"
+     ]
+    ]
+   },
+   {
+    "label": "Avoiding plagiarism",
+    "groups": [
+     [
+      "plagiar",
+      "انتحال",
+      "سرقة"
+     ]
+    ]
+   },
+   {
+    "label": "Objectivity and accuracy",
+    "groups": [
+     [
+      "objectiv",
+      "accura",
+      "موضوعية",
+      "دقة"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "•",
+    "Honesty in reporting results"
+   ],
+   [
+    "•",
+    "Avoiding plagiarism"
+   ],
+   [
+    "•",
+    "Objectivity and accuracy"
+   ]
+  ],
+  "id": 19,
+  "topicName": "التقارير والتقييم"
+ },
+ {
+  "topic": 0,
+  "marks": 6,
+  "prompt": "Below you will find a miniature model of a relationship between two variables. From this model, please formulate the required:",
+  "parts": [
+   "1. Purpose Statement",
+   "2. Relationship Research Question",
+   "3. Descriptive Research Question",
+   "4. Null Hypothesis",
+   "5. Directional Hypothesis",
+   "6. Non-directional Hypothesis"
+  ],
+  "context": [
+   "Participants: pharmacist and patients with chronic hypertension.",
+   "Male",
+   "Female",
+   "Site: Urban clinics"
+  ],
+  "points": [
+   {
+    "label": "Purpose Statement",
+    "groups": [
+     [
+      "purpose"
+     ],
+     [
+      "relationship",
+      "relate",
+      "examine",
+      "investigate",
+      "adherence",
+      "hypertension",
+      "urban"
+     ]
+    ]
+   },
+   {
+    "label": "Relationship Research Question",
+    "groups": [
+     [
+      "relationship",
+      "relate",
+      "correlat",
+      "how does",
+      "what is the relation"
+     ],
+     [
+      "adherence",
+      "hypertension",
+      "pharmacist",
+      "counsel",
+      "clinic"
+     ]
+    ]
+   },
+   {
+    "label": "Descriptive Research Question",
+    "groups": [
+     [
+      "descriptive",
+      "how frequent",
+      "how often",
+      "how many",
+      "what is the frequency"
+     ],
+     [
+      "pharmacist",
+      "counsel",
+      "adherence",
+      "hypertension",
+      "clinic",
+      "patient"
+     ]
+    ]
+   },
+   {
+    "label": "Null Hypothesis",
+    "groups": [
+     [
+      "null"
+     ],
+     [
+      "no significant",
+      "no difference",
+      "no relationship",
+      "there will be no",
+      "no effect"
+     ]
+    ]
+   },
+   {
+    "label": "Directional Hypothesis",
+    "groups": [
+     [
+      "direction"
+     ],
+     [
+      "higher",
+      "more",
+      "lower",
+      "greater",
+      "better",
+      "increase",
+      "improve"
+     ]
+    ]
+   },
+   {
+    "label": "Non-directional Hypothesis",
+    "groups": [
+     [
+      "non-directional",
+      "nondirectional",
+      "non directional",
+      "two-tailed",
+      "two tailed",
+      "nondirectional"
+     ],
+     [
+      "difference",
+      "relate",
+      "there will be",
+      "differ"
+     ]
+    ]
+   }
+  ],
+  "model": [
+   [
+    "1",
+    "Purpose Statement — The purpose of this study is to examine the relationship between the frequency of pharmacist-patient interactions and medication adherence in patients with chronic hypertension at urban clinics."
+   ],
+   [
+    "2",
+    "Relationship Research Question — How does the frequency of pharmacist-patient counseling sessions relate to medication adherence rates in patients with diabetes?"
+   ],
+   [
+    "3",
+    "Descriptive Research Question — How frequently do community pharmacists counsel patients about drug interactions in a given month?"
+   ],
+   [
+    "4",
+    "Null Hypothesis — There will be no significant difference in medication adherence rates between patients who receive weekly pharmacist counseling and those who do not."
+   ],
+   [
+    "5",
+    "Directional Hypothesis — Patients who receive weekly counseling from a pharmacist will have higher medication adherence rates compared to those who do not."
+   ],
+   [
+    "6",
+    "Non-directional Hypothesis — There will be a difference in medication adherence rates between patients who receive weekly counseling and those who do not."
+   ]
+  ],
+  "id": 20,
+  "topicName": "Essay"
+ }
+];
+var TOTAL = QS.reduce(function(s,q){return s+q.marks;},0);
+var STORE = 'mat118-essay-exam-v1';
+
+function norm(s){
+  return String(s||'')
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[^0-9a-z\u0600-\u06FF]+/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function hasAny(text, alts){
+  for(var i=0;i<alts.length;i++){
+    var a = norm(alts[i]);
+    if(a && text.indexOf(a) !== -1) return true;
+  }
+  return false;
+}
+function matchPoint(text, point){
+  for(var g=0; g<point.groups.length; g++){
+    if(!hasAny(text, point.groups[g])) return false;
+  }
+  return true;
+}
+function gradeOne(q, ans){
+  var t = norm(ans);
+  if(!t) return {score:0, hits:q.points.map(function(){return false;})};
+  var hits = q.points.map(function(p){ return matchPoint(t, p); });
+  var got = hits.filter(Boolean).length;
+  if(q.cap && got > q.cap) got = q.cap;
+  if(got > q.marks) got = q.marks;
+  return {score: got, hits: hits};
+}
+
+var answers = {};
+try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+function el(tag, cls, html){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html != null) n.innerHTML = html;
+  return n;
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+var qsBox = document.getElementById('qs');
+QS.forEach(function(q){
+  var card = el('section','card q');
+  card.id = 'q'+q.id;
+
+  var head = el('div','qhead');
+  head.appendChild(el('div','num', String(q.id)));
+  head.appendChild(el('span','chip topic'+q.topic, esc(q.topicName)));
+  head.appendChild(el('span','marks', q.marks + ' درجات'));
+  card.appendChild(head);
+
+  card.appendChild(el('p','prompt', esc(q.prompt)));
+  if(q.parts){
+    var ol = el('ol','parts');
+    q.parts.forEach(function(p){ ol.appendChild(el('li',null, esc(p.replace(/^\d+\.\s*/,'')))); });
+    card.appendChild(ol);
+  }
+  if(q.context){
+    var ctx = el('div','context','<b>Model</b>' + q.context.map(esc).join('<br>'));
+    card.appendChild(ctx);
+  }
+
+  var ta = document.createElement('textarea');
+  ta.setAttribute('dir','ltr');
+  ta.setAttribute('placeholder','Write your answer here...');
+  ta.value = answers[q.id] || '';
+  ta.addEventListener('input', function(){
+    answers[q.id] = ta.value;
+    try{ localStorage.setItem(STORE, JSON.stringify(answers)); }catch(e){}
+    updateProgress();
+  });
+  card.appendChild(ta);
+
+  var foot = el('div','qfoot');
+  foot.appendChild(el('span','cnt', '0 حرف'));
+  var sc = el('span','score');
+  foot.appendChild(sc);
+  card.appendChild(foot);
+
+  var res = el('div','result');
+  card.appendChild(res);
+
+  ta.addEventListener('input', function(){
+    var c = foot.querySelector('.cnt');
+    c.textContent = ta.value.trim().length + ' حرف';
+  });
+
+  q._card = card; q._ta = ta; q._score = sc; q._res = res;
+  qsBox.appendChild(card);
+});
+
+function answeredCount(){
+  return QS.filter(function(q){ return (q._ta.value||'').trim().length > 0; }).length;
+}
+function updateProgress(){
+  var n = answeredCount();
+  document.getElementById('answeredTxt').textContent = 'جاوبت ' + n + ' من ' + QS.length;
+  document.getElementById('fill').style.width = (n/QS.length*100).toFixed(1) + '%';
+}
+updateProgress();
+
+document.getElementById('grade').addEventListener('click', function(){
+  var total = 0;
+  QS.forEach(function(q){
+    var g = gradeOne(q, q._ta.value);
+    q._lastScore = g.score;
+    total += g.score;
+
+    var cls = g.score === q.marks ? 's-ok' : (g.score === 0 ? 's-bad' : 's-mid');
+    q._score.className = 'score show ' + cls;
+    q._score.textContent = g.score + ' / ' + q.marks;
+
+    var list = '<h4>النقاط المفتاحية</h4><ul class="pts">';
+    q.points.forEach(function(p, i){
+      var hit = g.hits[i];
+      list += '<li class="' + (hit?'hit':'miss') + '"><span class="tick">' + (hit?'✓':'✗') + '</span><span class="lbl">' + esc(p.label) + '</span></li>';
+    });
+    list += '</ul>';
+
+    var model = '<div class="model"><b>الإجابة النموذجية</b><ol>';
+    q.model.forEach(function(m){
+      var lbl = m[0], txt = m[1];
+      if(lbl === 'Intro'){ model += '<li style="list-style:none;margin-inline-start:-18px">' + esc(txt) + '</li>'; }
+      else if(lbl === '•'){ model += '<li style="list-style:none;margin-inline-start:-18px">• ' + esc(txt) + '</li>'; }
+      else if(lbl === 'A' || lbl === 'B'){ model += '<li style="list-style:none;margin-inline-start:-18px"><b>' + esc(txt) + '</b></li>'; }
+      else { model += '<li>' + esc(txt) + '</li>'; }
+    });
+    model += '</ol></div>';
+
+    q._res.innerHTML = list + model;
+    q._res.className = 'result show';
+    q._card.style.borderColor = (g.score===q.marks ? '#BFEBD8' : (g.score===0 ? '#FBD5D5' : '#FFE3AE'));
+  });
+
+  var pct = Math.round(total / TOTAL * 100);
+  document.getElementById('finalScore').textContent = total + ' / ' + TOTAL;
+  document.getElementById('finalPct').textContent = pct + '%';
+  var msg;
+  if(pct >= 90) msg = 'ممتاز. إنت جاهز للسؤال المقالي.';
+  else if(pct >= 75) msg = 'كويس جداً. راجع النقاط اللي وقعت فيها بس.';
+  else if(pct >= 50) msg = 'نص الطريق. راجع الإجابات النموذجية وذاكر الناقص.';
+  else msg = 'محتاج مراجعة. اقرأ الإجابات النموذجية سؤال سؤال وجرب تاني.';
+  document.getElementById('finalMsg').textContent = msg;
+  var rev = document.getElementById('review');
+  rev.innerHTML = '';
+  QS.forEach(function(q){
+    var sc = q._lastScore || 0;
+    var cls = sc === q.marks ? 'r-ok' : (sc === 0 ? 'r-bad' : 'r-mid');
+    var a = document.createElement('a');
+    a.className = 'rchip ' + cls;
+    a.href = '#q' + q.id;
+    a.textContent = q.id + ': ' + sc + '/' + q.marks;
+    rev.appendChild(a);
+  });
+  document.getElementById('final').classList.add('show');
+  document.getElementById('final').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+document.getElementById('again').addEventListener('click', function(){
+  if(!confirm('هتمسح كل الإجابات وتبدأ من الأول. متأكد؟')) return;
+  answers = {};
+  try{ localStorage.removeItem(STORE); }catch(e){}
+  QS.forEach(function(q){
+    q._ta.value = '';
+    q._score.className = 'score';
+    q._res.className = 'result';
+    q._res.innerHTML = '';
+    q._card.style.borderColor = '';
+    q._card.querySelector('.cnt').textContent = '0 حرف';
+  });
+  document.getElementById('final').classList.remove('show');
+  document.getElementById('review').innerHTML = '';
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+document.getElementById('top').addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>
